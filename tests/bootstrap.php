@@ -39,20 +39,6 @@ function plugin_basename( $file ) {
   return 'kicksite-connect/' . basename( $file );
 }
 
-// Tests set values here to control what get_option() returns.
-$GLOBALS['kicksite_test_options'] = [];
-
-function get_option( $option, $default = false ) {
-  return $GLOBALS['kicksite_test_options'][ $option ] ?? $default;
-}
-
-// The real esc_url also strips disallowed characters and rejects unknown
-// protocols. For the plain https URLs this plugin builds it returns them
-// unchanged, as this does.
-function esc_url( $url ) {
-  return htmlspecialchars( (string) $url, ENT_QUOTES, 'UTF-8' );
-}
-
 // Minimal escaping stubs. The real WordPress versions do more, but for the
 // values this plugin passes them these behave the same way.
 function esc_attr( $text ) {
