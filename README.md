@@ -16,6 +16,18 @@ has been updated and confirmed.
 Background and rationale: see "Kicksite Connect — site identity marker" in
 Nexus.
 
+## Conversion script
+
+The plugin prints `<script src="https://{subdomain}.kicksite.net/conversion.js" async></script>`
+at the end of every front-end page, using the subdomain from Kicksite Integration
+Settings. No subdomain, no tag.
+
+The script is served by kicksite-web. It loads the school's Google, Meta and GTM
+tags from Kicksite → Settings → Integrations → Ad Conversion Tags, and fires
+conversion events when an embedded Kicksite form submits. It does nothing for a
+school with no IDs set, and runs once per page even if the tag appears twice, so
+a copy pasted into Theme Scripts is harmless.
+
 ## Tests
 
 ```bash
